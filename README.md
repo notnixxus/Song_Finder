@@ -1,3 +1,10 @@
+<p align="center"><img src="docs/banner.png" alt="SongFinder" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-Download%20EXE-00e0ff?style=for-the-badge&logo=windows&logoColor=white&labelColor=11111b"></a>
+  <a href="https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Android-Download%20APK-8b5cff?style=for-the-badge&logo=android&logoColor=white&labelColor=11111b"></a>
+</p>
+
 # SongFinder
 
 SongFinder recognises the music in videos and tracks from **YouTube, TikTok, SoundCloud, Instagram, Twitch, Vimeo** and many
@@ -5,6 +12,13 @@ other sites, and in your **own audio and video files**. For every song it shows 
 label and cover. It can find **one song** at a chosen moment or **every song** in a whole video, mix or stream.
 
 It runs as a program on **Windows** and as an app on **Android**, and it updates itself.
+
+<p align="center">
+  <img src="docs/screenshots/start.png" width="24%" alt="Start screen">
+  <img src="docs/screenshots/scanning.png" width="24%" alt="Scanning a mix">
+  <img src="docs/screenshots/tracklist.png" width="24%" alt="Tracklist">
+  <img src="docs/screenshots/result.png" width="24%" alt="Song result">
+</p>
 
 ---
 
@@ -118,10 +132,12 @@ Every result is saved in the history below the form. Tap an entry to open it aga
 
 Open them with the ⚙️ button at the top right.
 
+<p align="center"><img src="docs/screenshots/settings.png" width="32%" alt="Settings"> <img src="docs/screenshots/light.png" width="32%" alt="Light design"></p>
+
 | Setting | Options |
 |---|---|
 | **Language** | Deutsch / English |
-| **Design** | Auto (follows your system), Light, Dark |
+| **Design** | Dark (default), Light, or Auto (follows your system) |
 | **Spotify** | Connect or disconnect your Spotify account (see below) |
 | **Updates** | Shows your version and has a **Check for updates** button |
 

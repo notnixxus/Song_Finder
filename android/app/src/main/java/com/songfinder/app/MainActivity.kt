@@ -69,7 +69,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         startPython(this)
         web = WebView(this)
-        web.setBackgroundColor(Color.parseColor("#f5f4fb"))
+        web.setBackgroundColor(Color.parseColor("#06060b"))
         setContentView(web)
         val loader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -551,7 +551,7 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun setDark(dark: Boolean) {
             main.post {
-                val bg = if (dark) Color.parseColor("#0b0b12") else Color.parseColor("#f5f4fb")
+                val bg = if (dark) Color.parseColor("#06060b") else Color.parseColor("#f3f3f8")
                 web.setBackgroundColor(bg)
                 @Suppress("DEPRECATION")
                 window.statusBarColor = bg
