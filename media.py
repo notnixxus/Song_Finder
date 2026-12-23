@@ -176,13 +176,18 @@ def plan_full(total: float | None) -> dict:
     total = float(total or 0)
     truncated = total > FULL_MAX
     length = min(total, FULL_MAX) if total > 0 else FULL_MAX
+    window = FULL_WINDOW
     if total <= 0:
         step = 20.0
+    elif length <= 120:          # TikToks, Reels, Shorts: songs often change every few seconds
+        window, step = 8.0, 2.0
+    elif length <= 600:
+        window, step = 10.0, 5.0
     else:
         step = max(15.0, length / FULL_MAX_WINDOWS)
     step = round(step, 2)
-    expected = max(1, int((length - 5) // step) + 1) if total > 0 else 0
-    return {"step": step, "window": FULL_WINDOW, "length": length, "known": total > 0,
+    expected = max(1, int((length - window) // step) + 1) if total > 0 else 0
+    return {"step": step, "window": window, "length": length, "known": total > 0,
             "truncated": truncated, "total": total, "expected": expected}
 
 
@@ -192,13 +197,14 @@ def tracklist(results: list, step: float, window: float = FULL_WINDOW, length: f
     Consecutive hits of the same song form one entry (short gaps are bridged); the start is
     estimated from Shazam's match offset (position inside the song)."""
     results = sorted(results, key=lambda r: r[0])
+    gap = max(3 * step + 1, 60.0)        # silence/no match this long still counts as the same song
     segs: list[dict] = []
     for off, dur, song in results:
         if not song:
             continue
         k = song_key(song)
         last = segs[-1] if segs else None
-        if last and last["key"] == k and off - last["last"] <= 3 * step + 1:
+        if last and last["key"] == k and off - last["last"] <= gap:
             last["hits"].append((off, song.get("match_offset")))
             last["last"] = off
             last["dur"] = dur
@@ -213,7 +219,7 @@ def tracklist(results: list, step: float, window: float = FULL_WINDOW, length: f
     i = 1
     while i < len(segs):
         a, b = segs[i - 1], segs[i]
-        if base_title(a["song"]) == base_title(b["song"]) and b["first"] - a["last"] <= 3 * step + 1:
+        if base_title(a["song"]) == base_title(b["song"]) and b["first"] - a["last"] <= gap:
             if len(b["hits"]) > len(a["hits"]):
                 a["song"], a["key"] = b["song"], b["key"]
             a["hits"] += b["hits"]
@@ -230,7 +236,7 @@ def tracklist(results: list, step: float, window: float = FULL_WINDOW, length: f
             a = segs[i]
             for j in range(i + 2, min(len(segs), i + 5)):
                 b = segs[j]
-                if b["first"] - a["last"] > 6 * step + 1:
+                if b["first"] - a["last"] > max(6 * step + 1, 45.0):
                     break
                 if b["key"] == a["key"] and all(len(x["hits"]) == 1 for x in segs[i + 1:j]):
                     a["hits"] += b["hits"]

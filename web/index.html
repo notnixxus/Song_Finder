@@ -323,7 +323,7 @@ const store = {
   del(k){ try{ localStorage.removeItem("sf_"+k); }catch(e){} }
 };
 const IS_ANDROID = !!window.SongFinderAndroid;
-const VERSION = "2.1";
+const VERSION = "2.2";
 
 const IC = {
   spotify:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.3.9zm1.2-2.7a.8.8 0 0 1-1 .3c-2.8-1.7-7-2.2-10.3-1.2a.8.8 0 1 1-.4-1.5c3.8-1.1 8.4-.6 11.5 1.4.3.2.4.7.2 1zm.1-2.8C14.6 9 9.2 8.8 6.1 9.7a.9.9 0 1 1-.5-1.8c3.6-1.1 9.5-.9 13.2 1.3a.9.9 0 0 1-.9 1.7z"/></svg>',
@@ -357,7 +357,7 @@ const T = {
   album:"Album",year:"Jahr",genre:"Genre",label:"Label",source:"Quelle",
   addPl:"Zur Playlist",openSp:"Spotify",copyInfo:"Kopieren",
   notFound:"Kein Lied erkannt",notFoundHint:"An dieser Stelle läuft vielleicht keine Musik oder sie ist zu leise / übertönt. Versuche eine andere Zeitstelle oder „Alle Lieder“.",
-  tryLater:"+15 s versuchen",tryAll:"Alle Lieder suchen",errTitle:"Das hat nicht geklappt",details:"Details",
+  tryLater:"+15 s versuchen",tryAll:"Alle Lieder suchen",moreInVideo:"Mehrere Lieder im Video?",errTitle:"Das hat nicht geklappt",details:"Details",
   needUrl:"Bitte zuerst einen Link einfügen oder eine Datei wählen.",spNoClient:"Bitte die Client-ID eintragen.",spNoPl:"Bitte in den Einstellungen eine Playlist wählen.",
   spAdded:"Zu „{p}“ hinzugefügt ✓",spAddedN:"{n} Lieder zu „{p}“ hinzugefügt ✓",spDup:"Ist schon in „{p}“",spAllDup:"Alle sind schon in „{p}“",spNotFound:"Auf Spotify nicht gefunden",spErr:"Spotify-Fehler: {e}",spConnected:"Mit Spotify verbunden ✓",
   spLoggedAs:"Angemeldet als {u}",spNeedConnect:"Erst in den Einstellungen mit Spotify verbinden.",plCreated:"Playlist erstellt ✓",choose:"– Playlist wählen –",spSearching:"Suche auf Spotify … {i}/{n}",
@@ -391,7 +391,7 @@ const T = {
   album:"Album",year:"Year",genre:"Genre",label:"Label",source:"Source",
   addPl:"Add to playlist",openSp:"Spotify",copyInfo:"Copy",
   notFound:"No song recognised",notFoundHint:"Maybe there is no music at this point, or it is too quiet / drowned out. Try another timestamp or “All songs”.",
-  tryLater:"Try +15 s",tryAll:"Search all songs",errTitle:"That didn't work",details:"Details",
+  tryLater:"Try +15 s",tryAll:"Search all songs",moreInVideo:"Several songs in the video?",errTitle:"That didn't work",details:"Details",
   needUrl:"Please paste a link or choose a file first.",spNoClient:"Please enter the Client ID.",spNoPl:"Please choose a playlist in the settings.",
   spAdded:"Added to “{p}” ✓",spAddedN:"Added {n} songs to “{p}” ✓",spDup:"Already in “{p}”",spAllDup:"All of them are already in “{p}”",spNotFound:"Not found on Spotify",spErr:"Spotify error: {e}",spConnected:"Connected to Spotify ✓",
   spLoggedAs:"Logged in as {u}",spNeedConnect:"Connect Spotify in the settings first.",plCreated:"Playlist created ✓",choose:"– choose playlist –",spSearching:"Searching Spotify … {i}/{n}",
@@ -683,7 +683,9 @@ function renderResult(res, url, idx){
   $("#out").innerHTML = `<div class="card"><div class="hero" style="--cover:url('${esc(s.cover||"")}')"><div class="result">
       ${imgTag(s.cover, "cover")}
       <div class="rt"><div class="eyebrow">${esc(t("found"))}</div><h2>${esc(s.title)}</h2><div class="artist">${esc(s.artist)}</div>${conf}</div></div></div>
-      ${metaHTML(s)}${actionsHTML(s, si)}${list}${srcHTML(res, esc(t("at"))+" "+span)}</div>`;
+      ${metaHTML(s)}${actionsHTML(s, si)}${list}
+      ${url && !res.fromHistory ? `<div class="note">${esc(t("moreInVideo"))} <button class="linkbtn" data-act="tryAll">${esc(t("tryAll"))} →</button></div>` : ""}
+      ${srcHTML(res, esc(t("at"))+" "+span)}</div>`;
 }
 function renderList(res, url, open){
   const songs = res.songs || [];
@@ -720,7 +722,10 @@ $("#out").addEventListener("click", e => {
     case "tog": { const o = view.open === i ? null : i; lastRender = () => renderList(res, url, o); lastRender(); break; }
     case "ts": e.stopPropagation(); openExternal(withTime(url, s.start)); break;
     case "later": $("#time").value = fmtTime((res.end||res.time||0) + 1); $("#go").click(); break;
-    case "tryAll": mode = "all"; store.set("mode", mode); applyMode(); $("#go").click(); break;
+    case "tryAll":
+      mode = "all"; store.set("mode", mode); applyMode();
+      if (isLink(url) && !picked){ $("#url").value = url; syncClear(); }
+      $("#go").click(); break;
     case "copyList": {
       const head = (res.source && res.source.title) ? res.source.title + "\n\n" : "";
       copyText(head + view.list.map(x => `${fmtTime(x.start)}  ${x.artist} – ${x.title}`).join("\n")); break;
@@ -753,7 +758,7 @@ $("#hist").onclick = e => {
   const x = store.get("history", [])[+li.dataset.i]; if (!x) return;
   const res = x.mode === "all"
     ? {found:true, mode:"all", songs:x.songs, song:x.songs[0], source:x.source, end:x.end, cancelled:x.cancelled, truncated:x.truncated}
-    : {found:true, song:x, source:x.source, time:x.time};
+    : {found:true, song:x, source:x.source, time:x.time, fromHistory:true};
   lastRender = () => render(res, x.url); lastRender(); scrollTo({top:0, behavior:"smooth"});
 };
 $("#clearHist").onclick = () => { store.del("history"); renderHistory(); };

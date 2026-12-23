@@ -330,7 +330,7 @@ class MainActivity : Activity() {
                 val step = plan.getDouble("step"); val win = plan.getDouble("window")
                 val expected = plan.optInt("expected", 0)
                 event(job, "scan:0/$expected")
-                return AudioDecoder.decodeWindows(src, hdrs, c, plan.getDouble("length"), step, win, isCancelled) { off, pcm ->
+                val submit = { off: Double, pcm: ShortArray ->
                     slots.acquire()
                     pool.submit {
                         try {
@@ -349,7 +349,25 @@ class MainActivity : Activity() {
                             slots.release()
                         }
                     }
+                    Unit
                 }
+                if (step >= win) {
+                    return AudioDecoder.decodeWindows(src, hdrs, c, plan.getDouble("length"), step, win, isCancelled, submit)
+                }
+                // short clips (TikTok, Reels …): overlapping windows -> decode the whole clip once (max. ~20 MB)
+                val all = AudioDecoder.decode(src, hdrs, 0.0, plan.getDouble("length"), c)
+                var count = 0
+                var off = 0.0
+                while (!isCancelled()) {
+                    val from = (off * 16000).toInt()
+                    if (all.size - from < 16000 * Math.min(5.0, win)) break
+                    val to = Math.min(all.size, from + (win * 16000).toInt())
+                    submit(off, all.copyOfRange(from, to))
+                    count++
+                    if (to == all.size) break
+                    off += step
+                }
+                return count
             }
 
             var n = try { scan(source, headers, ctx) } catch (e: Exception) {

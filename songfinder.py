@@ -341,22 +341,29 @@ def stream_windows(source: str, length: float, step: float, window: float,
     cmd += ["-i", source, "-t", f"{length:.2f}", "-vn", "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "s16le", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, **_popen_kwargs())
     win_b = int(window * SAMPLE_RATE) * 2
-    step_b = max(win_b, int(step * SAMPLE_RATE) * 2)
-    idx = 0
+    step_b = int(step * SAMPLE_RATE) * 2
+    buf = b""
+    pos = 0                      # byte offset of buf[0] in the decoded stream
+    min_b = SAMPLE_RATE * 2 * min(5, window)
     try:
         while True:
             if cancel and cancel():
                 return
-            buf = _read(p.stdout, win_b)
-            if len(buf) < SAMPLE_RATE * 2 * 5:
+            if len(buf) < win_b:
+                buf += _read(p.stdout, win_b - len(buf))
+            if len(buf) < min_b:
                 return
-            yield idx * step_b / 2 / SAMPLE_RATE, np.frombuffer(buf, dtype=np.int16)
+            yield pos / 2 / SAMPLE_RATE, np.frombuffer(buf[:win_b], dtype=np.int16)
             if len(buf) < win_b:
                 return
-            skip = step_b - win_b
-            if skip and len(_read(p.stdout, skip)) < skip:
-                return
-            idx += 1
+            if step_b < win_b:   # overlapping windows: keep the tail
+                buf = buf[step_b:]
+            else:
+                skip = step_b - win_b
+                if skip and len(_read(p.stdout, skip)) < skip:
+                    return
+                buf = b""
+            pos += step_b
     finally:
         p.kill()
         p.wait()
