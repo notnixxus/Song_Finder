@@ -1,0 +1,11 @@
+dist/
+__pycache__/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/web/
+android/app/src/main/python/media.py
+android/songfinder.jks
+android/keystore.properties
+android/.kotlin/
