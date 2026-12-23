@@ -95,6 +95,14 @@ form.drag{outline:2px dashed var(--accent);outline-offset:4px}
 .linkbtn{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:4px 6px;border-radius:8px}
 .linkbtn:hover{background:var(--soft)}
 
+/* update banner */
+.upd{border-color:rgba(124,92,255,.35)}
+.updhead{display:flex;gap:12px;align-items:flex-start}
+.updhead .ic{width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+#updNotes{white-space:pre-line}
+#updStatus{margin-top:8px}
+.btn.go{background:var(--grad);color:#fff}
+
 /* busy */
 .busyhead{display:flex;align-items:center;gap:14px}
 .eq{display:flex;align-items:flex-end;gap:3px;height:28px;width:30px;flex:none}
@@ -228,6 +236,16 @@ ol.small{font-size:13px;color:var(--muted);padding-left:20px;margin:6px 0}
     </button>
   </header>
 
+  <div class="card upd hidden" id="updCard">
+    <div class="updhead">
+      <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+      <div class="busytxt"><b id="updTitle"></b><div class="sub" id="updNotes"></div></div>
+    </div>
+    <div class="bar hidden" id="updBar"><span id="updFill"></span></div>
+    <div class="sub" id="updStatus"></div>
+    <div class="actions" id="updActions"><button type="button" class="btn go small" id="updGo"></button><button type="button" class="btn small" id="updLater" data-i18n="updLater">Später</button></div>
+  </div>
+
   <form class="card" id="form" autocomplete="off">
     <div class="seg" id="modeSeg">
       <button type="button" data-v="one"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg><span data-i18n="modeOne">Eine Stelle</span></button>
@@ -308,7 +326,11 @@ ol.small{font-size:13px;color:var(--muted);padding-left:20px;margin:6px 0}
         <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn small" id="plNew" data-i18n="newPlaylist">Neue Playlist „SongFinder“</button><button class="btn small" id="spDisconnect" data-i18n="disconnect">Trennen</button></div>
       </div>
     </div>
-    <div class="hint" id="version"></div>
+    <div class="set">
+      <label class="f" data-i18n="updates">Updates</label>
+      <div class="row"><span class="hint" id="version" style="margin:0;flex:1"></span><button class="btn small" id="updCheck" data-i18n="updCheck">Nach Updates suchen</button></div>
+      <div class="hint" id="updMsg"></div>
+    </div>
   </div>
 </dialog>
 <div class="toast" id="toast"></div>
@@ -323,7 +345,7 @@ const store = {
   del(k){ try{ localStorage.removeItem("sf_"+k); }catch(e){} }
 };
 const IS_ANDROID = !!window.SongFinderAndroid;
-const VERSION = "2.2";
+const VERSION = (IS_ANDROID && SongFinderAndroid.appVersion) ? String(SongFinderAndroid.appVersion()) : (window.SF_VERSION || "dev");
 
 const IC = {
   spotify:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.3.9zm1.2-2.7a.8.8 0 0 1-1 .3c-2.8-1.7-7-2.2-10.3-1.2a.8.8 0 1 1-.4-1.5c3.8-1.1 8.4-.6 11.5 1.4.3.2.4.7.2 1zm.1-2.8C14.6 9 9.2 8.8 6.1 9.7a.9.9 0 1 1-.5-1.8c3.6-1.1 9.5-.9 13.2 1.3a.9.9 0 0 1-.9 1.7z"/></svg>',
@@ -362,6 +384,11 @@ const T = {
   spAdded:"Zu „{p}“ hinzugefügt ✓",spAddedN:"{n} Lieder zu „{p}“ hinzugefügt ✓",spDup:"Ist schon in „{p}“",spAllDup:"Alle sind schon in „{p}“",spNotFound:"Auf Spotify nicht gefunden",spErr:"Spotify-Fehler: {e}",spConnected:"Mit Spotify verbunden ✓",
   spLoggedAs:"Angemeldet als {u}",spNeedConnect:"Erst in den Einstellungen mit Spotify verbinden.",plCreated:"Playlist erstellt ✓",choose:"– Playlist wählen –",spSearching:"Suche auf Spotify … {i}/{n}",
   pasteFail:"Einfügen nicht erlaubt – bitte mit Strg+V / lange drücken einfügen.",
+  updates:"Updates",updCheck:"Nach Updates suchen",updAvail:"Update auf Version {v} verfügbar",updGo:"Jetzt aktualisieren",updRetry:"Erneut versuchen",updLater:"Später",
+  updLatest:"Du hast die neueste Version ({v}).",updCheckFail:"Konnte nicht nach Updates suchen – Internet prüfen.",updDl:"Wird heruntergeladen … {p} %",updInstall:"Wird installiert …",
+  updRestart:"Fertig – SongFinder startet neu …",updConfirm:"Bitte im Android-Fenster auf „Installieren“ tippen.",
+  updPerm:"Bitte bei SongFinder „Aus dieser Quelle zulassen“ einschalten und zurück zur App gehen – die Installation geht dann automatisch weiter.",
+  updErr:"Update fehlgeschlagen: {e}",updE:{checksum:"Die Datei war beschädigt. Bitte erneut versuchen.",not_frozen:"Automatische Updates gehen nur in der SongFinder.exe.",no_update:"Es gibt keine neuere Version.",bad_manifest:"Die Update-Info ist ungültig.",download_failed:"Download fehlgeschlagen – Internet prüfen.",install_failed:"Die Installation konnte nicht gestartet werden."},
   now:"gerade eben",minAgo:"vor {n} Min.",hAgo:"vor {n} Std.",dAgo:"vor {n} T.",
   err:{bad_url:"Das sieht nicht wie ein gültiger Link aus.",bad_time:"Die Zeitstelle verstehe ich nicht. Beispiele: 90, 1:30, 1:02:03.",bad_file:"Die Datei konnte nicht gelesen werden. Ist es eine Audio- oder Videodatei?",file_gone:"Die Datei ist nicht mehr da. Bitte erneut auswählen.",bad_duration:"Die Scan-Dauer muss eine Zahl in Sekunden sein, z. B. 30.",range_too_long:"Maximal 900 Sekunden (15 Minuten) pro Scan – für mehr „Alle Lieder“ nutzen.",bad_range:"Die Scan-Dauer ist ungültig.",
    live:"Live-Streams lassen sich nur mit „Eine Stelle“ scannen.",
@@ -396,6 +423,11 @@ const T = {
   spAdded:"Added to “{p}” ✓",spAddedN:"Added {n} songs to “{p}” ✓",spDup:"Already in “{p}”",spAllDup:"All of them are already in “{p}”",spNotFound:"Not found on Spotify",spErr:"Spotify error: {e}",spConnected:"Connected to Spotify ✓",
   spLoggedAs:"Logged in as {u}",spNeedConnect:"Connect Spotify in the settings first.",plCreated:"Playlist created ✓",choose:"– choose playlist –",spSearching:"Searching Spotify … {i}/{n}",
   pasteFail:"Paste not allowed – please use Ctrl+V / long press.",
+  updates:"Updates",updCheck:"Check for updates",updAvail:"Update to version {v} available",updGo:"Update now",updRetry:"Try again",updLater:"Later",
+  updLatest:"You have the latest version ({v}).",updCheckFail:"Couldn't check for updates – check your internet.",updDl:"Downloading … {p} %",updInstall:"Installing …",
+  updRestart:"Done – SongFinder is restarting …",updConfirm:"Please tap “Install” in the Android dialog.",
+  updPerm:"Please turn on “Allow from this source” for SongFinder and go back to the app – the installation then continues automatically.",
+  updErr:"Update failed: {e}",updE:{checksum:"The file was damaged. Please try again.",not_frozen:"Automatic updates only work in SongFinder.exe.",no_update:"There is no newer version.",bad_manifest:"The update info is invalid.",download_failed:"Download failed – check your internet.",install_failed:"The installation couldn't be started."},
   now:"just now",minAgo:"{n} min ago",hAgo:"{n} h ago",dAgo:"{n} d ago",
   err:{bad_url:"That doesn't look like a valid link.",bad_time:"I don't understand the timestamp. Examples: 90, 1:30, 1:02:03.",bad_file:"The file couldn't be read. Is it an audio or video file?",file_gone:"The file is gone. Please choose it again.",bad_duration:"The scan length must be a number of seconds, e.g. 30.",range_too_long:"At most 900 seconds (15 minutes) per scan – use “All songs” for more.",bad_range:"The scan length is invalid.",
    live:"Live streams can only be scanned with “One spot”.",
@@ -420,7 +452,7 @@ function applyLang(){
   segSet("#langSeg", lang);
   applyMode();
   if (lastRender) lastRender();
-  renderHistory(); renderSpotify();
+  renderHistory(); renderSpotify(); if (updInfo && !$("#updCard").classList.contains("hidden")) showUpdate();
 }
 
 /* ---------------------------------------------------------------- theme */
@@ -905,6 +937,68 @@ async function spotifyAddMany(songs, b){
   finally{ if (b) b.disabled = false; }
 }
 
+/* ---------------------------------------------------------------- in-app update */
+const MANIFEST_URL = "https://raw.githubusercontent.com/notnixxus/Song_Finder/main/Download/version.json";
+let updInfo = null;
+const vt = v => String(v||"0").replace(/^v/i,"").split(".").map(x => parseInt(x,10) || 0);
+function newer(a, b){ const x = vt(a), y = vt(b); for (let i = 0; i < Math.max(x.length, y.length); i++){ const d = (x[i]||0) - (y[i]||0); if (d) return d > 0; } return false; }
+async function checkUpdate(manual){
+  if (VERSION === "dev" && !manual) return;
+  try{
+    const r = await fetch(MANIFEST_URL + "?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const m = await r.json();
+    const file = IS_ANDROID ? m.apk : m.exe;
+    if (file && newer(m.version, VERSION)){ updInfo = m; showUpdate(); if (manual) $("#settings").close(); }
+    else if (manual) $("#updMsg").textContent = "✓ " + t("updLatest",{v:VERSION});
+  }catch(e){ if (manual) $("#updMsg").textContent = t("updCheckFail"); }
+}
+function showUpdate(){
+  if (!updInfo) return;
+  $("#updCard").classList.remove("hidden");
+  $("#updTitle").textContent = t("updAvail",{v:updInfo.version});
+  const n = updInfo.notes || {}; $("#updNotes").textContent = n[lang] || n.en || n.de || "";
+  if (!showUpdate.running){ $("#updGo").textContent = t("updGo"); $("#updActions").classList.remove("hidden"); $("#updBar").classList.add("hidden"); $("#updStatus").textContent = ""; }
+}
+function renderUpdate(ev){
+  if (typeof ev === "string") ev = JSON.parse(ev);
+  const st = ev.stage;
+  $("#updBar").classList.toggle("hidden", st === "error" || st === "idle");
+  $("#updFill").style.width = Math.max(3, ev.pct || 0) + "%";
+  const msg = {download:t("updDl",{p:ev.pct||0}), install:t("updInstall"), restart:t("updRestart"), confirm:t("updConfirm"), permission:t("updPerm")}[st];
+  if (msg) $("#updStatus").textContent = msg;
+  if (st === "error"){
+    showUpdate.running = false;
+    const code = String(ev.error||"").split(":")[0];
+    $("#updStatus").textContent = t("updErr",{e: (T[lang].updE[code] || ev.error || "?")});
+    $("#updGo").textContent = t("updRetry"); $("#updActions").classList.remove("hidden");
+  }
+  if (st === "confirm") { showUpdate.running = false; $("#updGo").textContent = t("updRetry"); $("#updActions").classList.remove("hidden"); }
+}
+window.onUpdateEvent = renderUpdate;
+async function pollUpdate(){
+  let last = "";
+  for (let i = 0; i < 1800; i++){
+    await new Promise(r => setTimeout(r, 500));
+    let s;
+    try{ s = await (await fetch("/api/update/status", {cache:"no-store"})).json(); }
+    catch(e){ if (last === "restart") return; continue; }
+    renderUpdate(s); last = s.stage;
+    if (s.stage === "error") return;
+  }
+}
+$("#updGo").onclick = () => {
+  if (!updInfo) return;
+  showUpdate.running = true;
+  $("#updActions").classList.add("hidden"); $("#updStatus").textContent = t("updDl",{p:0});
+  $("#updBar").classList.remove("hidden"); $("#updFill").style.width = "3%";
+  if (IS_ANDROID){ const a = updInfo.apk; SongFinderAndroid.installUpdate(a.url, a.sha256, String(a.size || 0)); }
+  else if (window.SF_SELF_UPDATE){ fetch("/api/update/install", {method:"POST"}).catch(()=>{}); pollUpdate(); }
+  else { openExternal(updInfo.exe.url); showUpdate.running = false; $("#updActions").classList.remove("hidden"); $("#updBar").classList.add("hidden"); $("#updStatus").textContent = ""; }
+};
+$("#updLater").onclick = () => $("#updCard").classList.add("hidden");
+$("#updCheck").onclick = () => { $("#updMsg").textContent = "…"; checkUpdate(true); };
+
 /* ---------------------------------------------------------------- settings dialog */
 $("#openSettings").onclick = () => { renderSpotify(); $("#settings").showModal(); };
 $("#closeSettings").onclick = () => $("#settings").close();
@@ -919,6 +1013,7 @@ if (!IS_ANDROID && (location.search.includes("code=") || location.search.include
 }
 if (window.SF_PC_INIT) SF_PC_INIT();
 if (IS_ANDROID && SongFinderAndroid.ready) SongFinderAndroid.ready();
+setTimeout(() => checkUpdate(false), 1500);
 </script>
 </body>
 </html>

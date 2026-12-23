@@ -6,6 +6,11 @@ plugins {
     id("com.chaquo.python")
 }
 
+// single source of truth for the version: ../VERSION ("2.3" -> 2030, "2.3.1" -> 2031, "2.10" -> 2100)
+val appVersion = rootProject.file("../VERSION").readText().trim()
+val appVersionCode = appVersion.split(".").map { it.filter(Char::isDigit).ifEmpty { "0" }.toInt() }
+    .let { p -> p.getOrElse(0) { 0 } * 1000 + p.getOrElse(1) { 0 } * 10 + p.getOrElse(2) { 0 } }
+
 val keyProps = Properties().apply {
     val f = rootProject.file("keystore.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -18,8 +23,8 @@ android {
         applicationId = "com.songfinder.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 22
-        versionName = "2.2"
+        versionCode = appVersionCode
+        versionName = appVersion
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
     signingConfigs {

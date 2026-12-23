@@ -278,6 +278,55 @@ class MainActivity : Activity() {
 
     private val cancelled: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    // ------------------------------------------------------------------ in-app update
+    @Volatile private var pendingApk: File? = null
+    @Volatile private var updating = false
+
+    private fun updateEvent(stage: String, pct: Int = 0, error: String? = null) {
+        val o = JSONObject().put("stage", stage).put("pct", pct)
+        if (error != null) o.put("error", error)
+        js("onUpdateEvent(${JSONObject.quote(o.toString())})")
+    }
+
+    private fun startUpdate(url: String, sha256: String, size: Long) {
+        if (updating) return
+        updating = true
+        Thread {
+            try {
+                updateEvent("download", 0)
+                val apk = Updater.download(this, url, sha256, size) { updateEvent("download", it) }
+                pendingApk = apk
+                main.post { tryInstall() }
+            } catch (f: Updater.Fail) {
+                updateEvent("error", error = f.code)
+            } catch (t: Throwable) {
+                updateEvent("error", error = "download_failed: ${t.message}")
+            } finally {
+                updating = false
+            }
+        }.start()
+    }
+
+    private fun tryInstall() {
+        val apk = pendingApk ?: return
+        try {
+            if (Updater.install(this, apk)) {
+                pendingApk = null
+                updateEvent("confirm", 100)
+            } else {
+                updateEvent("permission", 100)   // continues in onResume once allowed
+            }
+        } catch (t: Throwable) {
+            pendingApk = null
+            updateEvent("error", error = "install_failed: ${t.message}")
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (pendingApk != null && (Build.VERSION.SDK_INT < 26 || packageManager.canRequestPackageInstalls())) tryInstall()
+    }
+
     private fun headerMap(o: JSONObject?): HashMap<String, String> {
         val m = HashMap<String, String>()
         o?.keys()?.forEach { k -> m[k] = o.getString(k) }
@@ -440,6 +489,16 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun recognizeAll(job: String, url: String, lang: String) {
             worker.execute { this@MainActivity.recognizeAll(job, url, lang) }
+        }
+
+        @JavascriptInterface
+        fun appVersion(): String = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "0"
+        } catch (_: Exception) { "0" }
+
+        @JavascriptInterface
+        fun installUpdate(url: String, sha256: String, size: String) {
+            startUpdate(url, sha256, size.toLongOrNull() ?: 0L)
         }
 
         @JavascriptInterface

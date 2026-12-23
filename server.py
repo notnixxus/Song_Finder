@@ -15,6 +15,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import songfinder
+import updater
 from media import SongFinderError
 
 HOST = "127.0.0.1"
@@ -23,6 +24,8 @@ APP_ID = "songfinder-2"
 JOBS: dict[str, dict] = {}
 LAST_PING = [time.time()]
 HAD_PING = [False]
+VERSION = updater.current_version(songfinder.resource_dir())
+CHILDREN: dict = {"native": None, "browser": None}
 
 
 def web_dir():
@@ -44,7 +47,7 @@ def log(msg):
         pass
 
 
-INJECT = """<script>window.SF_PC=true;setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');</script>
+INJECT = """<script>window.SF_PC=true;window.SF_VERSION=@@VERSION@@;window.SF_SELF_UPDATE=@@SELFUPD@@;setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping');</script>
 <script>
 "use strict";"""
 
@@ -120,7 +123,9 @@ class Handler(BaseHTTPRequestHandler):
         path = u.path
         if path in ("/", "/index.html", "/callback"):
             with open(os.path.join(web_dir(), "index.html"), encoding="utf-8") as f:
-                html = f.read().replace('<script>\n"use strict";', INJECT, 1)
+                inject = INJECT.replace("@@VERSION@@", json.dumps(VERSION)).replace(
+                    "@@SELFUPD@@", "true" if updater.can_self_update() else "false")
+                html = f.read().replace('<script>\n"use strict";', inject, 1)
             return self._send(200, html.encode(), "text/html; charset=utf-8")
         static = {".png": "image/png", ".ico": "image/x-icon", ".json": "application/json"}
         name = path.lstrip("/")
@@ -140,6 +145,8 @@ class Handler(BaseHTTPRequestHandler):
             if not bring_to_front():
                 threading.Thread(target=open_window, args=(self.server.server_port,), daemon=True).start()
             return self._json({"ok": True})
+        if path == "/api/update/status":
+            return self._json(dict(updater.STATE, version=VERSION, can_install=updater.can_self_update()))
         if path.startswith("/api/job/"):
             job = JOBS.get(path.rsplit("/", 1)[1])
             if not job:
@@ -156,7 +163,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, b"{}")
 
     def do_POST(self):
-        if self.path not in ("/api/recognize", "/api/upload") and not self.path.startswith("/api/cancel/"):
+        if self.path not in ("/api/recognize", "/api/upload", "/api/update/install") \
+                and not self.path.startswith("/api/cancel/"):
             return self._send(404, b"{}")
         # only accept requests from our own page
         origin = self.headers.get("Origin", "")
@@ -164,6 +172,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(403, b"{}")
         if self.path == "/api/upload":
             return self.upload()
+        if self.path == "/api/update/install":
+            if updater.STATE["stage"] not in ("download", "install", "restart"):
+                threading.Thread(target=updater.install, args=(VERSION, restart_into), daemon=True).start()
+            return self._json({"ok": True})
         if self.path.startswith("/api/cancel/"):
             job = JOBS.get(self.path.rsplit("/", 1)[1])
             if job:
@@ -211,6 +223,24 @@ class Handler(BaseHTTPRequestHandler):
                 pass
         UPLOADS[fid] = {"path": path, "name": name, "t": time.time()}
         return self._json({"token": "upload:" + fid, "name": name})
+
+
+def restart_into(exe):
+    """Called by the updater once the new EXE is in place: start it and quit this instance."""
+    log(f"update installed, restarting {exe}")
+    updater.start_new_instance(exe)
+
+    def bye():
+        time.sleep(1.5)                 # let the page receive the "restart" status
+        for p in CHILDREN.values():
+            try:
+                if p is not None and p.poll() is None:
+                    p.terminate()
+            except Exception:  # noqa: BLE001
+                pass
+        clear_uploads()
+        os._exit(0)
+    threading.Thread(target=bye, daemon=True).start()
 
 
 def find_app_browser():
@@ -282,6 +312,7 @@ def run_native_child(port) -> bool:
     Returns True when the window was used and has been closed, False to fall back to Edge."""
     try:
         child = subprocess.Popen(native_cmd(port))
+        CHILDREN["native"] = child
     except OSError as e:
         log(f"native child failed to start: {e}")
         return False
@@ -323,6 +354,12 @@ def existing_instance():
 
 
 def main():
+    if "--after-update" in sys.argv:
+        try:
+            updater.wait_for_exit(int(sys.argv[sys.argv.index("--after-update") + 1]))
+        except (ValueError, IndexError):
+            pass
+    updater.cleanup_old()
     port = existing_instance()
     if port:
         urllib.request.urlopen(f"http://{HOST}:{port}/api/show", timeout=3).read()
@@ -349,6 +386,7 @@ def main():
         clear_uploads()
         return
     proc = open_window(port)
+    CHILDREN["browser"] = proc
     stop_icon = threading.Event()
     if os.name == "nt":
         import winicon

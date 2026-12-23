@@ -1,0 +1,17 @@
+{
+  "version": "2.3",
+  "notes": {
+    "de": "• Update-Funktion: Die App sucht beim Start nach neuen Versionen und aktualisiert sich mit einem Tipp\n• Mehrere Lieder in kurzen Videos (TikTok, Reels) werden zuverlässig erkannt\n• Ausführliche Anleitung im GitHub-Projekt (Englisch)",
+    "en": "• In-app updates: the app checks for new versions at startup and updates itself with one tap\n• Several songs in short videos (TikTok, Reels) are recognised reliably\n• Detailed guide in the GitHub project (English)"
+  },
+  "exe": {
+    "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe",
+    "sha256": "f1e6706d284d4a6871b99e0d39690d71f704f99251a6cb0fb5835c2a92c03904",
+    "size": 72625633
+  },
+  "apk": {
+    "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk",
+    "sha256": "614395951ce0d5839399ef8b9289857af46f99db7366554585882e6923110ab1",
+    "size": 41242792
+  }
+}
