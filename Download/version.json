@@ -1,17 +1,17 @@
 {
-  "version": "2.4",
+  "version": "2.5",
   "notes": {
-    "de": "• Komplett neues Design: dunkel und modern mit Neon-Akzenten\n• Helles Design weiterhin in den Einstellungen wählbar",
-    "en": "• Completely new design: dark and modern with neon accents\n• Light design still available in the settings"
+    "de": "• Neues, ruhigeres Design: dunkel und schlicht mit einer dezenten Akzentfarbe\n• Helles Design weiterhin in den Einstellungen wählbar",
+    "en": "• New, calmer design: dark and simple with one subtle accent colour\n• Light design still available in the settings"
   },
   "exe": {
     "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe",
-    "sha256": "f1867dd7b13e958b3578aa3034794d535219c951b05e2d062001c2f36872777c",
-    "size": 72624974
+    "sha256": "77787a76d2ca79414a22f5e15f4ca4375f6eb609821e69d21180877e7c1e5e0a",
+    "size": 72626826
   },
   "apk": {
     "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk",
-    "sha256": "8b2e7148d9f39a291c76bd8cccdd26325c9e70a4db781b333a86c22397224977",
-    "size": 41244408
+    "sha256": "7c101f726c35560b98f752c2a10779a3538f56a5c21ba3287a2642dc5fa05ae9",
+    "size": 41244044
   }
 }

@@ -1,0 +1,57 @@
+name: Release erstellen
+
+# Creates a GitHub release from what's in Download/ (version.json, SongFinder.exe, SongFinder.apk).
+# Start it by hand: Actions -> "Release erstellen" -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version and notes
+        id: info
+        run: |
+          version=$(jq -r .version Download/version.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          {
+            jq -r '.notes.en' Download/version.json
+            echo
+            echo "**Download**"
+            echo "- Windows: \`SongFinder.exe\` – just double-click it"
+            echo "- Android: \`SongFinder.apk\` – tap it and install"
+            echo
+            echo "Already using SongFinder 2.3 or newer? The app offers the update by itself."
+            echo
+            echo "<details><summary>Deutsch</summary>"
+            echo
+            jq -r '.notes.de' Download/version.json
+            echo
+            echo "</details>"
+          } > notes.md
+
+      - name: Check the files match version.json
+        run: |
+          for f in exe apk; do
+            want=$(jq -r ".$f.sha256" Download/version.json)
+            have=$(sha256sum "Download/SongFinder.$f" | cut -d' ' -f1)
+            [ "$want" = "$have" ] || { echo "SongFinder.$f doesn't match version.json"; exit 1; }
+          done
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.info.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists, only updating the files."
+            gh release upload "v$VERSION" Download/SongFinder.exe Download/SongFinder.apk --clobber
+          else
+            gh release create "v$VERSION" Download/SongFinder.exe Download/SongFinder.apk \
+              --target "$GITHUB_SHA" --title "SongFinder $VERSION" --notes-file notes.md --latest
+          fi

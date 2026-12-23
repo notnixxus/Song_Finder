@@ -288,7 +288,7 @@ def run_native_window(port) -> bool:
     try:
         icon = os.path.join(songfinder.resource_dir(), "icon.ico")
         win = webview.create_window("SongFinder", f"http://{HOST}:{port}/", width=560, height=900,
-                                    min_size=(380, 560), background_color="#06060B")
+                                    min_size=(380, 560), background_color="#0A0A0C")
         NATIVE["win"] = win
         webview.start(gui="edgechromium", private_mode=False,
                       storage_path=os.path.join(data_dir(), "webview2"), icon=icon)

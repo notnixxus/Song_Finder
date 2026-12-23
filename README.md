@@ -208,6 +208,8 @@ Don't commit it, and keep a backup. Android only installs updates signed with th
 1. Put the new version in `VERSION`
 2. `./release.sh "Was ist neu" "What's new"`
 3. Commit and push
+4. On GitHub go to Actions, pick "Release erstellen" and hit "Run workflow". That turns what's in `Download/`
+   into a proper release with the EXE and APK attached.
 
 `release.sh` builds both apps, copies them to `Download/` and writes `Download/version.json` (version, notes,
 URLs, sizes, SHA-256). The apps check that file on startup. The repo has to stay public for that to work.
