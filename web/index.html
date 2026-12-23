@@ -9,29 +9,28 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#000000">
 <style>
-/* ===== SongFinder · "Graphite" ===== */
+/* ===== SongFinder · "Black" ===== */
 :root{
-  --bg:#0a0a0c; --bg2:#0f1013; --card:rgba(22,23,27,.78); --card-solid:#16171b; --raise:#202127;
-  --text:#ececef; --muted:#8a8c96; --line:rgba(255,255,255,.07); --soft:rgba(255,255,255,.045);
-  --accent:#7ea2f2; --accent-rgb:126,162,242; --accent2:#7ea2f2; --ok:#1ed760; --err:#f06a6a;
-  --input:rgba(255,255,255,.03);
-  --grad:#4a74d4;
-  --grad-soft:rgba(126,162,242,.06);
-  --edge:linear-gradient(170deg,rgba(255,255,255,.10),rgba(255,255,255,.035) 45%,rgba(255,255,255,.05));
-  --shadow:0 18px 44px -22px rgba(0,0,0,.85);
-  --aur1:rgba(126,162,242,.07); --aur2:transparent; --aur3:transparent; --gridc:rgba(255,255,255,.03);
+  --bg:#000; --bg2:#000; --card:#000; --card-solid:#000; --raise:#1a1a1a;
+  --text:#f2f2f2; --muted:#8c8c8c; --line:#262626; --soft:rgba(255,255,255,.06);
+  --accent:#e5484d; --accent-rgb:229,72,77; --accent2:#e5484d; --ok:#1ed760; --err:#e5484d;
+  --input:#111; --primary:#e8e8e8; --on-primary:#0a0a0a; --dlg:#0c0c0c;
+  --grad:#e5484d; --grad-soft:transparent;
+  --edge:linear-gradient(#2b2b2b,#2b2b2b);
+  --shadow:none;
+  --aur1:transparent; --aur2:transparent; --aur3:transparent; --gridc:transparent;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#f4f4f6; --bg2:#eeeef1; --card:rgba(255,255,255,.85); --card-solid:#fff; --raise:#fff;
-  --text:#16171b; --muted:#6b6d78; --line:rgba(20,20,30,.09); --soft:rgba(20,20,30,.045);
-  --accent:#3d64c4; --accent-rgb:61,100,196; --input:#fff;
-  --grad:#3d64c4;
-  --edge:linear-gradient(170deg,rgba(20,20,30,.09),rgba(20,20,30,.05));
-  --shadow:0 14px 34px -22px rgba(20,20,40,.35);
-  --aur1:rgba(61,100,196,.07); --aur2:transparent; --aur3:transparent; --gridc:rgba(20,20,30,.04);
+  --bg:#fff; --bg2:#fff; --card:#fff; --card-solid:#fff; --raise:#fff;
+  --text:#111; --muted:#6e6e6e; --line:#e3e3e3; --soft:rgba(0,0,0,.05);
+  --accent:#d93036; --accent-rgb:217,48,54; --input:#f6f6f6; --primary:#141414; --on-primary:#fff; --dlg:#fff;
+  --grad:#d93036;
+  --edge:linear-gradient(#e0e0e0,#e0e0e0);
+  --shadow:none;
+  --aur1:transparent; --aur2:transparent; --aur3:transparent; --gridc:transparent;
   color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -285,6 +284,42 @@ ol.small{font-size:13px;color:var(--muted);padding-left:20px;margin:6px 0}
   h1{font-size:23px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- black scheme overrides ---- */
+.bg{background:var(--bg)}.bg i,.bg::after{display:none}
+.card{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.logo::before{background:var(--line)}.logo::after{background:#0d0d0d}
+:root[data-theme="light"] .logo::after{background:#111}
+.btn.primary,.btn.go{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.btn.primary:hover,.btn.go:hover{background:var(--primary);filter:brightness(.92)}
+.btn.primary:disabled{filter:none;opacity:.45}
+.btn{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.btn:hover{background:var(--soft);box-shadow:inset 0 0 0 1px #3a3a3a}
+.btn.spotify{background:var(--ok);box-shadow:none}
+.seg{background:var(--input);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button.on{background:var(--raise);box-shadow:inset 0 0 0 1px #333}
+:root[data-theme="light"] .seg button.on{background:#fff;box-shadow:inset 0 0 0 1px #d6d6d6,0 1px 3px rgba(0,0,0,.08)}
+.field,.box,.dlg input[type=text],.dlg select{background:var(--input);border-color:var(--line)}
+.field:focus-within,.box:focus-within{border-color:#5a5a5a;box-shadow:none;background:var(--input)}
+:root[data-theme="light"] .field:focus-within,:root[data-theme="light"] .box:focus-within{border-color:#9a9a9a}
+.field:focus-within>svg{color:var(--text)}
+.drop{border-color:#333}
+.drop:hover,form.drag .drop{border-color:#5a5a5a;background:var(--soft)}
+.drop b{color:var(--text)}
+.chip{background:var(--input);border-color:#444}
+.meta div,.note{background:var(--input);box-shadow:inset 0 0 0 1px var(--line)}
+.hero::before{opacity:.28}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,var(--card-solid) 95%)}
+.eyebrow{background:transparent;padding:0}
+.ts{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.45)}
+.eq{background:transparent}.eq::before,.eq::after{border-color:#333}
+.bar{background:#1a1a1a}
+dialog{background:var(--dlg);box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.7)}
+.code{background:var(--input);color:var(--text)}
+.toast{background:#161616;box-shadow:0 0 0 1px #333,0 12px 30px rgba(0,0,0,.6)}
+.linkbtn{color:var(--accent)}
+.upd::before{background:rgba(var(--accent-rgb),.6)!important}
+.tracks>li.open,.found li.cur{background:var(--input)}
 </style>
 </head>
 <body>

@@ -1,17 +1,17 @@
 {
-  "version": "2.5",
+  "version": "2.6",
   "notes": {
-    "de": "• Neues, ruhigeres Design: dunkel und schlicht mit einer dezenten Akzentfarbe\n• Helles Design weiterhin in den Einstellungen wählbar",
-    "en": "• New, calmer design: dark and simple with one subtle accent colour\n• Light design still available in the settings"
+    "de": "• Neues Farbschema: Schwarz mit grauen Rahmen und Rot als Akzent\n• Helles Design weiterhin in den Einstellungen wählbar",
+    "en": "• New colour scheme: black with grey borders and red as the accent\n• Light design still available in the settings"
   },
   "exe": {
     "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe",
-    "sha256": "77787a76d2ca79414a22f5e15f4ca4375f6eb609821e69d21180877e7c1e5e0a",
-    "size": 72626826
+    "sha256": "66aff33846864981152f0190b5852712057c72a0dee46d7f82f9cb99ccce1586",
+    "size": 72627274
   },
   "apk": {
     "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk",
-    "sha256": "7c101f726c35560b98f752c2a10779a3538f56a5c21ba3287a2642dc5fa05ae9",
-    "size": 41244044
+    "sha256": "15c5aba18fa2160651f1da4c392362203776f573d8d91c81506ac6229c0a64cc",
+    "size": 41244368
   }
 }

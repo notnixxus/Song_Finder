@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/banner.png" alt="SongFinder" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-Download%20EXE-00e0ff?style=for-the-badge&logo=windows&logoColor=white&labelColor=11111b"></a>
-  <a href="https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Android-Download%20APK-8b5cff?style=for-the-badge&logo=android&logoColor=white&labelColor=11111b"></a>
+  <a href="https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe"><img alt="Download for Windows" src="https://img.shields.io/badge/Windows-Download%20EXE-e8e8e8?style=for-the-badge&logo=windows&logoColor=white&labelColor=000000"></a>
+  <a href="https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Android-Download%20APK-e8e8e8?style=for-the-badge&logo=android&logoColor=white&labelColor=000000"></a>
 </p>
 
 # SongFinder
