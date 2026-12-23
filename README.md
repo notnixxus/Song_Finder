@@ -7,11 +7,14 @@
 
 # SongFinder
 
-SongFinder recognises the music in videos and tracks from **YouTube, TikTok, SoundCloud, Instagram, Twitch, Vimeo** and many
-other sites, and in your **own audio and video files**. For every song it shows the title, artist, album, year, genre,
-label and cover. It can find **one song** at a chosen moment or **every song** in a whole video, mix or stream.
+You know when a TikTok or a YouTube video has a great song in it and nobody in the comments knows what it is?
+That's why I made this.
 
-It runs as a program on **Windows** and as an app on **Android**, and it updates itself.
+Paste a link (YouTube, TikTok, SoundCloud, Instagram, Twitch, Vimeo and lots more) or pick a file from your
+computer/phone, and SongFinder tells you what's playing: title, artist, album, year, genre, label, cover.
+It can also go through a whole video or DJ mix and give you a full tracklist with timestamps.
+
+There's a version for Windows and one for Android. Both update themselves.
 
 <p align="center">
   <img src="docs/screenshots/start.png" width="24%" alt="Start screen">
@@ -20,299 +23,193 @@ It runs as a program on **Windows** and as an app on **Android**, and it updates
   <img src="docs/screenshots/result.png" width="24%" alt="Song result">
 </p>
 
----
+## Download
 
-## Contents
+- Windows 10/11: [SongFinder.exe](https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe)
+- Android 7 or newer: [SongFinder.apk](https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk)
 
-1. [Download](#1-download)
-2. [Installing on Windows](#2-installing-on-windows)
-3. [Installing on Android](#3-installing-on-android)
-4. [Using the app](#4-using-the-app)
-5. [Settings](#5-settings)
-6. [Connecting Spotify (optional)](#6-connecting-spotify-optional)
-7. [Updates](#7-updates)
-8. [Troubleshooting](#8-troubleshooting)
-9. [Privacy](#9-privacy)
-10. [For developers](#10-for-developers)
+That's it. No installer, no account, nothing else to download.
 
----
+## Windows
 
-## 1. Download
+Download the EXE and put it somewhere it can stay (desktop, or its own folder). Don't run it straight out of
+your Downloads folder if you clean that regularly, because the app replaces this file when it updates.
 
-| | File | Requirements |
-|---|---|---|
-| 💻 **Windows PC** | **[SongFinder.exe](https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe)** | Windows 10 or 11, 64-bit |
-| 📱 **Android phone** | **[SongFinder.apk](https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk)** | Android 7.0 or newer |
+Double-click it. The first time, Windows will probably say "Windows protected your PC". That's just because the
+program isn't signed by some big company. Click "More info" and then "Run anyway". You only have to do that once.
 
-These two files are all you need. There is nothing else to install, no account to create and nothing extra to download.
+The first start takes a few seconds. After that it's quick.
 
----
+If you want it in the taskbar: start it, right-click the icon, "Pin to taskbar".
 
-## 2. Installing on Windows
+To get rid of it, delete the EXE. If you want to clean up completely, also delete `%LOCALAPPDATA%\SongFinder`.
 
-1. Download **SongFinder.exe** using the link above.
-2. Move it somewhere permanent, for example a folder `C:\Users\<you>\SongFinder` or your desktop.
-   *Don't run it from a temporary place: SongFinder replaces this file when it updates itself.*
-3. Double-click **SongFinder.exe**.
-4. The first time, Windows may show **"Windows protected your PC"**, because the program is new and not signed by a big
-   publisher. Click **More info** → **Run anyway**. This only happens once.
-5. The SongFinder window opens. The first start can take a few seconds, because the program unpacks itself.
+## Android
 
-**Optional:** right-click the EXE → *Show more options* → *Send to* → *Desktop (create shortcut)*, or pin it to the
-taskbar while it is running (right-click the taskbar icon → *Pin to taskbar*).
+Open the APK link on your phone and tap the file when it's downloaded. Android will ask if your browser is allowed
+to install apps. Say yes ("Allow from this source"), go back, tap Install.
 
-**Uninstalling:** delete `SongFinder.exe`. Logs and temporary files are kept in `%LOCALAPPDATA%\SongFinder`; delete that
-folder too if you want to remove everything.
+Play Protect might warn you about an "unknown app". It's not from the Play Store, that's all. Tap "More details",
+then "Install anyway".
 
----
+The nice part on Android: in TikTok, YouTube, Instagram etc. just hit Share and pick SongFinder. The link gets
+filled in for you. Works with videos and audio files from your gallery too.
 
-## 3. Installing on Android
+## How to use it
 
-1. Open the **SongFinder.apk** link above on your phone (or copy the file to the phone).
-2. Tap the downloaded file (in the browser's downloads or in the *Files* app).
-3. Android asks whether your browser or file manager may install apps. Tap **Settings** → turn on
-   **Allow from this source** → go back.
-4. Tap **Install**, then **Open**.
-5. If **Google Play Protect** shows a warning ("Unknown app"), tap **More details** → **Install anyway**. SongFinder is
-   not in the Play Store, which is why this appears.
+At the top you pick between two modes.
 
-**Sharing straight into SongFinder:** in TikTok, YouTube, Instagram etc. tap **Share** → **SongFinder** (the first time
-you may have to tap *More*). The link is filled in automatically. Audio and video files can be shared the same way
-from your gallery or file manager.
+**One spot** is for "what's the song at 1:23?". Enter the time and how long it should listen (20 seconds is the
+default, more is more reliable), then hit "Identify song".
 
-**Uninstalling:** hold the app icon → *Uninstall*.
+**All songs** goes through the whole thing, up to 3 hours, and builds a tracklist. Use this for TikToks with
+several songs, mixes, streams, compilations. You can watch the songs pop up while it scans, and if you cancel,
+you keep what it found so far.
 
----
+Short clips like TikToks get scanned very finely, so even a song that only plays for a few seconds should show up.
 
-## 4. Using the app
+In the tracklist you can tap a timestamp to jump to that spot in the video (works for YouTube, SoundCloud, Twitch
+and Vimeo), tap a song for details, copy the whole list as text, or send everything to a Spotify playlist.
 
-### Choose a mode
+If you used One spot and the result says "Several songs in the video?", tap it and it switches to All songs.
 
-At the top of the form you switch between two modes:
+Everything you look up goes into the history at the bottom.
 
-| Mode | What it does | Good for |
-|---|---|---|
-| **One spot** | Listens to a short part of the media, starting at a time you choose | "What song is playing at 1:23?" |
-| **All songs** | Scans the whole link or file (up to 3 hours) and builds a tracklist with timestamps | TikToks and Reels with several songs, DJ mixes, streams, compilations |
+## Settings
 
-### Give it a link or a file
-
-- **Link:** paste it into the field (or use the 📋 button). The small **✕** clears the field again.
-- **File:** click **Choose file**, or on the PC drag a file onto the window. Most formats work: MP3, M4A, WAV, FLAC,
-  OGG, MP4, MOV, MKV, WEBM …
-
-### One spot
-
-- **Time** – where to start, e.g. `1:23` or `83`. `0:00` means the beginning.
-- **Scan duration** – how many seconds to listen (default 20, max 900). Longer is more reliable.
-- Press **Identify song**. You get the song with cover, album, year, genre and label, and how sure the result is.
-- If the video contains several songs, the result shows **"Several songs in the video? Search all songs →"**. One tap
-  scans the whole video.
-
-### All songs
-
-- Press **Find all songs**. A progress bar shows how far the scan is, and songs appear live while it runs.
-- **Cancel** stops the scan and keeps the songs found so far.
-- The result is a tracklist. For each song:
-  - the **timestamp** opens the video at that moment (YouTube, SoundCloud, Twitch, Vimeo);
-  - tap the row to see details (album, year, label, links to Spotify and YouTube …).
-- **Copy tracklist** copies the list as text, e.g. for a comment or description.
-- **Add all to playlist** sends every song to Spotify (see [section 6](#6-connecting-spotify-optional)).
-
-Short clips (up to 2 minutes, e.g. TikToks) are scanned in fine, overlapping steps, so even songs that only play for a
-few seconds are found. Longer media is scanned in larger steps.
-
-### History
-
-Every result is saved in the history below the form. Tap an entry to open it again; **Clear** empties the history.
-
----
-
-## 5. Settings
-
-Open them with the ⚙️ button at the top right.
+Gear icon, top right. You can switch between German and English, dark and light design (dark is the default),
+connect Spotify and check for updates.
 
 <p align="center"><img src="docs/screenshots/settings.png" width="32%" alt="Settings"> <img src="docs/screenshots/light.png" width="32%" alt="Light design"></p>
 
-| Setting | Options |
-|---|---|
-| **Language** | Deutsch / English |
-| **Design** | Dark (default), Light, or Auto (follows your system) |
-| **Spotify** | Connect or disconnect your Spotify account (see below) |
-| **Updates** | Shows your version and has a **Check for updates** button |
+## Spotify (optional)
+
+Only needed if you want to put songs into a playlist. It takes a couple of minutes, once. Spotify wants every app
+to have its own Client ID, so you have to make one yourself (free):
+
+1. Go to https://developer.spotify.com/dashboard and log in.
+2. Click "Create app". Name and description can be anything.
+3. Under Redirect URIs add these two:
+   `http://127.0.0.1:8765/callback` (PC) and `songfinder://callback` (Android)
+4. Tick "Web API" and save.
+5. Open the app's settings and copy the Client ID. You don't need the secret.
+6. In SongFinder: Settings, Spotify, paste it, Connect. Spotify asks if that's ok, click Agree.
+
+After that every song has an "Add to playlist" button and tracklists get "Add all to playlist".
+
+Two things that tripped me up:
+- If port 8765 is taken on your PC, SongFinder uses 8766 to 8768 instead. The settings always show the exact
+  address. If it's a different one, add that to your Spotify app too.
+- Spotify apps in development mode only work for your own account (or up to 25 people you add under User
+  Management). For personal use that's fine.
+
+## Updates
+
+When there's a new version, the app tells you when you open it. Hit "Update now".
+
+On the PC it downloads, swaps itself out and restarts. Nothing else to do.
+
+On Android it downloads the update and Android asks if you want to install it. The very first time Android also
+asks whether SongFinder is allowed to install apps. Turn that on, go back to the app, and it carries on by itself.
+Your history and settings stay.
+
+There's also a "Check for updates" button in the settings. Updates are only downloaded from this repo and are
+checked against a SHA-256 hash before anything gets installed.
+
+## When something doesn't work
+
+**No song found:** try listening longer, try a different spot, or use All songs. Talking over the music, heavy
+effects or very quiet music can make it fail. And if a song isn't on Shazam, it can't be found.
+
+**Only found one song but there are more:** use All songs.
+
+**Link doesn't work:** check if the video opens in a browser without being logged in. Private, age-restricted or
+deleted videos won't work. Live streams can't be scanned completely while they're still live.
+
+**Windows or the antivirus blocks it:** see the Windows part above. Some antivirus programs don't like new EXE
+files, you may have to allow it.
+
+**"App not installed" on Android:** you probably still have an old version that was signed differently. Uninstall
+it and install the new one.
+
+**Update fails:** check your internet and try again. On Android make sure "Allow from this source" is on. Or just
+download the newest file from above and install it over the old one.
+
+**Spotify says "Invalid redirect URI":** the address in your Spotify app doesn't match. Copy it from SongFinder's
+settings and paste it in the dashboard exactly like that.
+
+On Windows there's a log at `%LOCALAPPDATA%\SongFinder\songfinder.log` if you need to dig into something.
+
+## Privacy
+
+No account, no tracking, no ads. To recognise a song, a short fingerprint of the audio (not the audio itself) goes
+to Shazam. Covers and extra info come from Apple's public iTunes search. Videos are downloaded directly on your
+device. Your Spotify login and history never leave your device. The update check just reads one small file from
+this repo.
+
+This is a hobby project and has nothing to do with Shazam, Apple, Spotify or any of the sites it works with.
 
 ---
-
-## 6. Connecting Spotify (optional)
-
-You only need this if you want to add found songs to a Spotify playlist. It is a one-time setup of about 3 minutes.
-Spotify requires every app to have its own "Client ID", so you create a small, free app on Spotify's developer site.
-
-1. Go to **https://developer.spotify.com/dashboard** and log in with your Spotify account.
-   Accept the developer terms if asked.
-2. Click **Create app**.
-3. Fill in:
-   - **App name:** anything, e.g. `SongFinder`
-   - **App description:** anything, e.g. `My song finder`
-   - **Redirect URIs:** add **both** of these (type each one and click **Add**):
-     - `http://127.0.0.1:8765/callback` (for the PC program)
-     - `songfinder://callback` (for the Android app)
-   - **Which API/SDKs are you planning to use?** tick **Web API**.
-4. Accept the terms and click **Save**.
-5. Open the app's **Settings** and copy the **Client ID** (a long code of letters and numbers).
-   You don't need the Client Secret.
-6. In SongFinder open ⚙️ **Settings** → **Spotify**, paste the Client ID and press **Connect**.
-7. Spotify asks whether SongFinder may manage your playlists. Click **Agree**. You're taken back to SongFinder and are
-   connected.
-
-Now every result has an **Add to playlist** button, and tracklists have **Add all to playlist**. You can choose one of
-your playlists or let SongFinder create a new playlist called "SongFinder".
-
-**Notes**
-
-- The PC normally uses port 8765 for the redirect. If another program already uses that port, SongFinder switches to
-  8766, 8767 or 8768. The exact address is always shown under Settings → Spotify (with a **Copy** button); add it to
-  your Spotify app as an extra Redirect URI if it differs.
-- Apps in Spotify's *Development mode* only work for the account that created them and for up to 25 users you add
-  under *User Management* in the dashboard. For personal use that is all you need.
-- **Disconnect** in the settings removes the Spotify login from SongFinder.
-
----
-
-## 7. Updates
-
-SongFinder checks for a new version every time it starts. If there is one, a box appears at the top:
-**"Update to version X available"** with a list of the changes.
-
-- **PC:** press **Update now**. The new version is downloaded, checked and installed, and SongFinder restarts by itself.
-- **Android:** press **Update now**. After the download Android shows its install dialog; tap **Update** / **Install**.
-  The first time, Android asks whether SongFinder may install apps: turn on **Allow from this source** and go back to
-  SongFinder; the installation then continues automatically. History and settings are kept.
-- **Later** hides the box until the next start.
-- You can check manually at any time under ⚙️ **Settings** → **Updates** → **Check for updates**.
-
-Every update is verified with a SHA-256 checksum before it is installed, and is only downloaded from this repository.
-If a download is interrupted or damaged, nothing is changed and you can simply try again.
-
-You can also always download the newest EXE/APK from the [Download](#1-download) links and install it over the old
-version.
-
----
-
-## 8. Troubleshooting
-
-| Problem | Solution |
-|---|---|
-| **"No song found"** | Try a longer scan duration, another spot in the video, or *All songs*. Speech, heavy effects or very quiet music can't always be recognised, and songs that aren't in Shazam's catalogue can't be found. |
-| **Only one song found although there are several** | Use the **All songs** mode (or the *Search all songs* hint under the result). |
-| **Link doesn't work / download error** | Check that the link opens in a browser without logging in. Private, age-restricted or deleted videos can't be read. Live streams can't be scanned completely while they are live. |
-| **Windows blocks the program** | *More info* → *Run anyway* (see [section 2](#2-installing-on-windows)). Some antivirus programs distrust new, unsigned EXE files; allow SongFinder in your antivirus if necessary. |
-| **The window doesn't open on the PC** | Wait a few seconds (first start). SongFinder may already be running: check the taskbar. If the built-in window isn't available, SongFinder opens in a Microsoft Edge app window instead. |
-| **Android: "App not installed"** | An old version signed with a different key is probably installed. Uninstall the old SongFinder first, then install the new APK. |
-| **Update fails** | Check your internet connection and press *Try again*. On Android make sure *Allow from this source* is on for SongFinder. Otherwise download the new file manually from the [Download](#1-download) section. |
-| **Spotify: "INVALID_CLIENT: Invalid redirect URI"** | The redirect address in your Spotify app doesn't match. Copy the address from SongFinder's settings and add it exactly as shown in the Spotify dashboard. |
-| **Spotify: connected, but adding fails** | Disconnect and connect again. If your Spotify app is in development mode, make sure your account is the owner or listed under *User Management*. |
-
-The PC version writes a log file to `%LOCALAPPDATA%\SongFinder\songfinder.log`, which helps when reporting a problem.
-
----
-
-## 9. Privacy
-
-- SongFinder has no account, no tracking and no ads.
-- To recognise a song, a short audio *fingerprint* (not the audio itself) is sent to Shazam. Song details and covers
-  are completed with Apple's public iTunes search.
-- Links are downloaded directly from the site you gave, on your own device.
-- Your Spotify login and your history are stored only on your device.
-- The update check reads one small file (`Download/version.json`) from this GitHub repository.
-
-SongFinder is a private, non-commercial project and is not affiliated with Shazam, Apple, Spotify or any of the
-supported websites. Please respect the rights of the artists and the terms of the sites you use.
-
----
-
-## 10. For developers
 
 <details>
-<summary>Project structure, running from source, building and releasing</summary>
+<summary>Building it yourself</summary>
 
-### Structure
+### What's where
 
-| Path | Purpose |
-|---|---|
-| `songfinder.py` | Shazam signature (numpy port of SongRec), audio via ffmpeg, `recognize` / `recognize_all`, command line |
-| `media.py` | Shared by PC and Android: yt-dlp, HLS, Shazam request, scan planning, tracklist, iTunes enrichment |
-| `server.py` | Windows app: local web server on `127.0.0.1:8765` plus app window (WebView2, fallback Edge app mode) |
-| `updater.py` | Windows self-update (download, SHA-256 check, swap EXE, restart) and `version.json` generator |
-| `winicon.py` | Windows taskbar icon helper |
-| `web/index.html` | The whole user interface, shared by PC and Android |
-| `android/` | Android app: Kotlin (WebView, MediaCodec decoder, signature, updater) + Chaquopy (Python for yt-dlp and `media.py`) |
-| `VERSION` | The single version number for both apps |
-| `build.sh` | Builds `dist/SongFinder.exe` and `dist/SongFinder.apk` |
-| `release.sh` | Builds both and updates `Download/`, including `version.json` |
-| `Download/` | The published files that the README links and the updater point to |
+- `songfinder.py` – audio fingerprint (numpy port of SongRec), ffmpeg, command line
+- `media.py` – shared between PC and Android: yt-dlp, Shazam request, scan plan, tracklist
+- `server.py` – the Windows app (local server on 127.0.0.1:8765 + window)
+- `updater.py` – self-update for Windows, also writes `version.json`
+- `web/index.html` – the whole UI, used by both apps
+- `android/` – Kotlin + Chaquopy (Python for yt-dlp)
+- `VERSION` – one version number for both apps
+- `build.sh` / `release.sh` – build, and build + publish to `Download/`
 
-### Running from source (PC)
+### Run from source
 
-Needs Python 3.10+ and `ffmpeg` on the `PATH`.
+Python 3.10+ and ffmpeg in your PATH:
 
 ```bash
 pip install -r requirements.txt
-python server.py                            # app window (Windows) or browser
-python server.py --no-window                # only the server, then open http://127.0.0.1:8765/
-python songfinder.py URL [TIME] [SECONDS]   # one spot, on the command line
-python songfinder.py --all URL              # tracklist, on the command line
+python server.py                 # opens the app
+python server.py --no-window     # server only, then open http://127.0.0.1:8765/
+python songfinder.py URL 1:23    # one spot in the terminal
+python songfinder.py --all URL   # tracklist in the terminal
 ```
 
-### Building
+### Build
 
-`build.sh` expects:
+The EXE gets built with Wine + PyInstaller (Windows Python 3.12 at `C:\py312` with
+`pyinstaller numpy==1.26.4 yt-dlp pywebview`, plus a Windows `ffmpeg.exe`). On Windows you can just run the
+PyInstaller line from `build.sh` directly.
 
-- **EXE:** Wine with a Windows Python 3.12 at `C:\py312` in `$WINEPREFIX` (default `/opt/winbuild/prefix`) with
-  `pyinstaller numpy==1.26.4 yt-dlp pywebview` installed, and a Windows `ffmpeg.exe` (`$FFMPEG_EXE`, default
-  `/opt/winbuild/ffmpeg.exe`). On Windows itself you can run the PyInstaller command from `build.sh` directly.
-- **APK:** JDK 17, Gradle and the Android SDK (`$ANDROID_HOME`, default `/opt/android-sdk`), plus a signing key:
-  `android/songfinder.jks` and `android/keystore.properties`:
+The APK needs JDK 17, Gradle, the Android SDK and a signing key in `android/songfinder.jks` with
+`android/keystore.properties`:
 
-  ```properties
-  storeFile=songfinder.jks
-  storePassword=...
-  keyAlias=songfinder
-  keyPassword=...
-  ```
+```properties
+storeFile=songfinder.jks
+storePassword=...
+keyAlias=songfinder
+keyPassword=...
+```
 
-  Create a key with
-  `keytool -genkeypair -v -keystore android/songfinder.jks -alias songfinder -keyalg RSA -keysize 4096 -validity 36500`.
-  **Never commit the key** (it is in `.gitignore`) and keep a backup: Android only accepts updates signed with the
-  same key.
+Make one with
+`keytool -genkeypair -v -keystore android/songfinder.jks -alias songfinder -keyalg RSA -keysize 4096 -validity 36500`.
+Don't commit it, and keep a backup. Android only installs updates signed with the same key.
 
 ```bash
-./build.sh          # both
-./build.sh exe      # only Windows
-./build.sh apk      # only Android
+./build.sh        # both
+./build.sh exe
+./build.sh apk
 ```
 
-### Releasing an update
+### Releasing
 
-1. Put the new version number into `VERSION` (e.g. `2.4`). Android's `versionCode` is derived from it automatically.
-2. Run `./release.sh "Was ist neu (Deutsch)" "What's new (English)"`.
-   This builds both apps, copies them to `Download/` and writes `Download/version.json` with version, notes, URLs,
-   sizes and SHA-256 checksums.
-3. Commit and push to `main`. Every installed app sees the update the next time it starts.
+1. Put the new version in `VERSION`
+2. `./release.sh "Was ist neu" "What's new"`
+3. Commit and push
 
-`version.json` looks like this:
-
-```json
-{
-  "version": "2.4",
-  "notes": { "de": "…", "en": "…" },
-  "exe": { "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.exe", "sha256": "…", "size": 72600000 },
-  "apk": { "url": "https://github.com/notnixxus/Song_Finder/raw/main/Download/SongFinder.apk", "sha256": "…", "size": 41200000 }
-}
-```
-
-The apps only download from `github.com/notnixxus/Song_Finder` and `raw.githubusercontent.com/notnixxus/Song_Finder`,
-and they refuse files whose checksum doesn't match. **The repository must be public** so that the update check and the
-download links work without logging in.
+`release.sh` builds both apps, copies them to `Download/` and writes `Download/version.json` (version, notes,
+URLs, sizes, SHA-256). The apps check that file on startup. The repo has to stay public for that to work.
 
 </details>
